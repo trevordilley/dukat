@@ -16,7 +16,7 @@ npm install -g dukat
 ```shell
 dukat [<options>] <d.ts files>
 ```
-
+fdsfdsa
 where possible options include:
 ```shell
     -p  <qualifiedPackageName>      package name for the generated file (by default filename.d.ts renamed to filename.d.kt)
