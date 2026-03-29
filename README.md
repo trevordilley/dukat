@@ -1,72 +1,70 @@
-# Description
-Converter of TypeScript definition files to Kotlin declarations
+# 概要
+TypeScript定義ファイルをKotlin宣言に変換するコンバーター
 
-This requires JRE 1.6+ to run. It generates Kotlin files that are compatible with Kotlin 1.1+ (generated declarations
-are tested against latest stable compiler version)
+実行にはJRE 1.6以上が必要です。Kotlin 1.1以上に対応するKotlinファイルを生成します（生成された宣言は最新の安定版コンパイラでテストされています）
 
-# How to install
+# インストール方法
 
-The simplest way to use is install the latest version form [npm](https://www.npmjs.com/package/dukat):
+最も簡単な方法は、[npm](https://www.npmjs.com/package/dukat)から最新版をインストールすることです：
 ```shell
 npm install -g dukat
 ```
 
-# Usage
+# 使い方
 
 ```shell
-dukat [<options>] <d.ts files>
+dukat [<オプション>] <d.tsファイル>
 ```
 
-where possible options include:
+指定可能なオプション：
 ```shell
-    -p  <qualifiedPackageName>      package name for the generated file (by default filename.d.ts renamed to filename.d.kt)
-    -m  String                      use this value as @file:JsModule annotation value whenever such annotation occurs
-    -d  <path>                      destination directory for files with converted declarations (by default declarations are generated in current directory)
-    -v, -version                    print version
+    -p  <修飾パッケージ名>            生成ファイルのパッケージ名（デフォルトではfilename.d.tsがfilename.d.ktにリネームされます）
+    -m  String                      @file:JsModuleアノテーション値として使用する値を指定します
+    -d  <パス>                       変換された宣言ファイルの出力先ディレクトリ（デフォルトではカレントディレクトリに生成されます）
+    -v, -version                    バージョンを表示
 ```
 
-# How to setup and build
+# セットアップとビルド方法
 
-1. clone this project
+1. このプロジェクトをクローン
   ```shell
-  # on Windows-based platforms set following: `git config core.autocrlf true`   
-  git clone <this project url>
+  # Windowsベースのプラットフォームでは以下を設定してください: `git config core.autocrlf true`
+  git clone <このプロジェクトのURL>
   ```
-  
-2. build
- 
+
+2. ビルド
+
  ```shell
  ./gradlew build
  ```
- 
-3. (optional) Run unit tests
+
+3. （任意）ユニットテストの実行
 
 ```shell
 ./gradlew test -Pdukat.test.failure.always
-```  
+```
 
-# Recent Changes
+# 最近の変更点
 
-### [0.0.20] - 10'October, 2019
- With this release idl target is no longer experimental. It's main focus remains the same, however: 
- to generate stdlib for following releases of Kotlin/JS. 
- 
- - [idl] support for record types, partial namespaces
- - [idl] minor improvements for mixins and enums
- - [idl] ([#124](https://github.com/Kotlin/dukat/issues/124)) always show public visibility modifier in accordance with [KEEP-45](https://github.com/Kotlin/KEEP/issues/45) 
- - Translate Pick<T, K> to Any (in case T is actually a type param)
- - [#129 - Failing to translate generic params with default values when such values are not type params](https://github.com/Kotlin/dukat/issues/129) 
+### [0.0.20] - 2019年10月10日
+ このリリースでは、idlターゲットは実験的ではなくなりました。ただし、主な目的は変わらず、
+ Kotlin/JSの今後のリリースに向けた標準ライブラリの生成です。
 
-#### [0.0.19] - 30'September, 2019
- - [Namespaced aliases lost in translation](https://github.com/Kotlin/dukat/issues/119)
- - Correct escaping for entities in heritage clauses, constraint params
- - Any toString method with no parameters is override
- - [Generic params information is lost for lambdas in types](https://github.com/Kotlin/dukat/issues/118)
-   Support for generic params with default values pointing to some other generic params
+ - [idl] レコード型、部分名前空間のサポート
+ - [idl] ミックスインと列挙型の軽微な改善
+ - [idl] ([#124](https://github.com/Kotlin/dukat/issues/124)) [KEEP-45](https://github.com/Kotlin/KEEP/issues/45)に準拠し、常にpublic可視性修飾子を表示
+ - Pick<T, K>をAnyに変換（Tが実際に型パラメータの場合）
+ - [#129 - デフォルト値が型パラメータでない場合、デフォルト値を持つジェネリックパラメータの変換に失敗する問題](https://github.com/Kotlin/dukat/issues/129)
 
-[see full CHANGELOG](https://github.com/Kotlin/dukat/blob/master/CHANGELOG.md)
+#### [0.0.19] - 2019年9月30日
+ - [名前空間付きエイリアスが変換時に失われる問題](https://github.com/Kotlin/dukat/issues/119)
+ - 継承句、制約パラメータにおけるエンティティの正しいエスケープ処理
+ - パラメータなしのtoStringメソッドはすべてoverride
+ - [ラムダ型のジェネリックパラメータ情報が失われる問題](https://github.com/Kotlin/dukat/issues/118)
+   他のジェネリックパラメータを指すデフォルト値を持つジェネリックパラメータのサポート
 
-# Useful links
+[完全な変更履歴はこちら](https://github.com/Kotlin/dukat/blob/master/CHANGELOG.md)
 
-- [TypeScript type definitions](https://github.com/DefinitelyTyped/DefinitelyTyped)
- 
+# 関連リンク
+
+- [TypeScript型定義](https://github.com/DefinitelyTyped/DefinitelyTyped)
