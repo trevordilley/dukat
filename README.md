@@ -3,7 +3,7 @@ Converter of TypeScript definition files to Kotlin declarations
 
 This requires JRE 1.6+ to run. It generates Kotlin files that are compatible with Kotlin 1.1+ (generated declarations
 are tested against latest stable compiler version)
-
+xxxxxx
 # How to install
 
 The simplest way to use is install the latest version form [npm](https://www.npmjs.com/package/dukat):
