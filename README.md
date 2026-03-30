@@ -1,72 +1,71 @@
-# Description
-Converter of TypeScript definition files to Kotlin declarations
+# Descripcion
+Convertidor de archivos de definicion de TypeScript a declaraciones de Kotlin
 
-This requires JRE 1.6+ to run. It generates Kotlin files that are compatible with Kotlin 1.1+ (generated declarations
-are tested against latest stable compiler version)
+Esto requiere JRE 1.6+ para ejecutarse. Genera archivos Kotlin que son compatibles con Kotlin 1.1+ (las declaraciones
+generadas se prueban contra la ultima version estable del compilador)
 
-# How to install
+# Como instalar
 
-The simplest way to use is install the latest version form [npm](https://www.npmjs.com/package/dukat):
+La forma mas sencilla de usar es instalar la ultima version desde [npm](https://www.npmjs.com/package/dukat):
 ```shell
 npm install -g dukat
 ```
 
-# Usage
+# Uso
 
 ```shell
-dukat [<options>] <d.ts files>
+dukat [<opciones>] <archivos d.ts>
 ```
 
-where possible options include:
+donde las opciones posibles incluyen:
 ```shell
-    -p  <qualifiedPackageName>      package name for the generated file (by default filename.d.ts renamed to filename.d.kt)
-    -m  String                      use this value as @file:JsModule annotation value whenever such annotation occurs
-    -d  <path>                      destination directory for files with converted declarations (by default declarations are generated in current directory)
-    -v, -version                    print version
+    -p  <nombrePaqueteCalificado>      nombre del paquete para el archivo generado (por defecto filename.d.ts se renombra a filename.d.kt)
+    -m  String                         usar este valor como anotacion @file:JsModule siempre que dicha anotacion aparezca
+    -d  <ruta>                         directorio de destino para archivos con declaraciones convertidas (por defecto las declaraciones se generan en el directorio actual)
+    -v, -version                       imprimir version
 ```
 
-# How to setup and build
+# Como configurar y compilar
 
-1. clone this project
+1. clonar este proyecto
   ```shell
-  # on Windows-based platforms set following: `git config core.autocrlf true`   
-  git clone <this project url>
+  # en plataformas basadas en Windows establecer lo siguiente: `git config core.autocrlf true`
+  git clone <url de este proyecto>
   ```
-  
-2. build
- 
+
+2. compilar
+
  ```shell
  ./gradlew build
  ```
- 
-3. (optional) Run unit tests
+
+3. (opcional) Ejecutar pruebas unitarias
 
 ```shell
 ./gradlew test -Pdukat.test.failure.always
-```  
+```
 
-# Recent Changes
+# Cambios Recientes
 
-### [0.0.20] - 10'October, 2019
- With this release idl target is no longer experimental. It's main focus remains the same, however: 
- to generate stdlib for following releases of Kotlin/JS. 
- 
- - [idl] support for record types, partial namespaces
- - [idl] minor improvements for mixins and enums
- - [idl] ([#124](https://github.com/Kotlin/dukat/issues/124)) always show public visibility modifier in accordance with [KEEP-45](https://github.com/Kotlin/KEEP/issues/45) 
- - Translate Pick<T, K> to Any (in case T is actually a type param)
- - [#129 - Failing to translate generic params with default values when such values are not type params](https://github.com/Kotlin/dukat/issues/129) 
+### [0.0.20] - 10 de Octubre, 2019
+ Con esta version, el objetivo idl ya no es experimental. Su enfoque principal sigue siendo el mismo, sin embargo:
+ generar stdlib para las siguientes versiones de Kotlin/JS.
 
-#### [0.0.19] - 30'September, 2019
- - [Namespaced aliases lost in translation](https://github.com/Kotlin/dukat/issues/119)
- - Correct escaping for entities in heritage clauses, constraint params
- - Any toString method with no parameters is override
- - [Generic params information is lost for lambdas in types](https://github.com/Kotlin/dukat/issues/118)
-   Support for generic params with default values pointing to some other generic params
+ - [idl] soporte para tipos de registro, espacios de nombres parciales
+ - [idl] mejoras menores para mixins y enumeraciones
+ - [idl] ([#124](https://github.com/Kotlin/dukat/issues/124)) siempre mostrar el modificador de visibilidad publica de acuerdo con [KEEP-45](https://github.com/Kotlin/KEEP/issues/45)
+ - Traducir Pick<T, K> a Any (en caso de que T sea en realidad un parametro de tipo)
+ - [#129 - Fallo al traducir parametros genericos con valores predeterminados cuando dichos valores no son parametros de tipo](https://github.com/Kotlin/dukat/issues/129)
 
-[see full CHANGELOG](https://github.com/Kotlin/dukat/blob/master/CHANGELOG.md)
+#### [0.0.19] - 30 de Septiembre, 2019
+ - [Alias con espacio de nombres perdidos en la traduccion](https://github.com/Kotlin/dukat/issues/119)
+ - Escape correcto para entidades en clausulas de herencia, parametros de restriccion
+ - Cualquier metodo toString sin parametros es override
+ - [La informacion de parametros genericos se pierde para lambdas en tipos](https://github.com/Kotlin/dukat/issues/118)
+   Soporte para parametros genericos con valores predeterminados que apuntan a otros parametros genericos
 
-# Useful links
+[ver CHANGELOG completo](https://github.com/Kotlin/dukat/blob/master/CHANGELOG.md)
 
-- [TypeScript type definitions](https://github.com/DefinitelyTyped/DefinitelyTyped)
- 
+# Enlaces utiles
+
+- [Definiciones de tipos de TypeScript](https://github.com/DefinitelyTyped/DefinitelyTyped)
