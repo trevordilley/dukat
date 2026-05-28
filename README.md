@@ -1,3 +1,5 @@
+> 🌐 [English](README.md) | [Español](README.es.md)
+
 # Description
 Converter of TypeScript definition files to Kotlin declarations
 
